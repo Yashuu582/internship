@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HDI Estimator — A Comprehensive Measure of Well-Being</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="wrap">
+    <div class="eyebrow">Statistical Annex · Human Development Model</div>
+    <h1 class="title">Estimate a country's<br>Human Development Index</h1>
+    <p class="lede">
+      Enter the four indicators UNDP uses to compute the HDI — life expectancy,
+      schooling, and income — and the model will classify the country into one
+      of four development tiers: Very High, High, Medium, or Low.
+    </p>
+
+    <div class="pillars">
+      <div class="pillar">
+        <div class="pillar-label">Health</div>
+        <div class="pillar-bar-track"><div class="pillar-bar-fill" style="width: 100%; background: var(--indigo);"></div></div>
+        <div class="pillar-value">Life expectancy</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-label">Education</div>
+        <div class="pillar-bar-track"><div class="pillar-bar-fill" style="width: 100%; background: var(--indigo);"></div></div>
+        <div class="pillar-value">Mean &amp; expected schooling</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-label">Income</div>
+        <div class="pillar-bar-track"><div class="pillar-bar-fill" style="width: 100%; background: var(--indigo);"></div></div>
+        <div class="pillar-value">GNI per capita (PPP)</div>
+      </div>
+    </div>
+
+    {% if error %}
+      <div class="error-banner">{{ error }}</div>
+    {% endif %}
+
+    <div class="card">
+      <div class="presets">
+        <button type="button" class="preset-btn" onclick="fillPreset('veryhigh')">Scenario 1 · Very High example</button>
+        <button type="button" class="preset-btn" onclick="fillPreset('medium')">Scenario 2 · Medium example</button>
+        <button type="button" class="preset-btn" onclick="fillPreset('low')">Scenario 3 · Low example</button>
+      </div>
+
+      <form action="/predict" method="POST">
+        <div class="field-grid">
+          <div class="field">
+            <label for="life_expectancy">Life expectancy at birth</label>
+            <input type="number" step="0.1" min="20" max="90" id="life_expectancy" name="life_expectancy" placeholder="e.g. 79.5" required>
+            <span class="hint">Years</span>
+          </div>
+          <div class="field">
+            <label for="gni_per_capita">GNI per capita</label>
+            <input type="number" step="1" min="100" max="150000" id="gni_per_capita" name="gni_per_capita" placeholder="e.g. 42000" required>
+            <span class="hint">2021 PPP $</span>
+          </div>
+          <div class="field">
+            <label for="mean_years_schooling">Mean years of schooling</label>
+            <input type="number" step="0.1" min="0" max="15" id="mean_years_schooling" name="mean_years_schooling" placeholder="e.g. 11.2" required>
+            <span class="hint">Years, adults 25+</span>
+          </div>
+          <div class="field">
+            <label for="expected_years_schooling">Expected years of schooling</label>
+            <input type="number" step="0.1" min="0" max="18" id="expected_years_schooling" name="expected_years_schooling" placeholder="e.g. 16.5" required>
+            <span class="hint">Years, school-entry age</span>
+          </div>
+        </div>
+        <button type="submit" class="submit-btn">Predict HDI Tier →</button>
+      </form>
+    </div>
+
+    <footer class="note">
+      Model: Random Forest Classifier · Trained on synthetic UNDP-methodology data · Epics 1–8
+    </footer>
+  </div>
+
+  <script>
+    const presets = {
+      veryhigh: { le: 82.4, mys: 13.1, eys: 18.2, gni: 68000 },
+      medium:   { le: 66.0, mys: 6.5,  eys: 10.8, gni: 6200 },
+      low:      { le: 52.0, mys: 2.8,  eys: 6.1,  gni: 950 },
+    };
+    function fillPreset(name) {
+      const p = presets[name];
+      document.getElementById('life_expectancy').value = p.le;
+      document.getElementById('mean_years_schooling').value = p.mys;
+      document.getElementById('expected_years_schooling').value = p.eys;
+      document.getElementById('gni_per_capita').value = p.gni;
+    }
+  </script>
+</body>
+</html>

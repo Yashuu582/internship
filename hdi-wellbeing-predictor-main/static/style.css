@@ -1,0 +1,326 @@
+/* ============================================================
+   Design language: "Development Atlas"
+   A quiet, report-like aesthetic borrowed from UN/World Bank
+   statistical annexes — paper background, indigo authority,
+   a single gold accent reserved for the HDI result itself.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap');
+
+:root {
+  --paper: #f6f4ee;
+  --paper-raised: #ffffff;
+  --ink: #1a2438;
+  --ink-soft: #4d5872;
+  --indigo: #1f2f56;
+  --indigo-deep: #131c33;
+  --gold: #c9a227;
+  --line: #d9d4c6;
+  --very-high: #1b7f4c;
+  --high: #2e86c1;
+  --medium: #c98a1a;
+  --low: #b6412c;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Inter', -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-image:
+    linear-gradient(var(--paper) 0%, var(--paper) 100%),
+    repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(31,47,86,0.035) 40px);
+}
+
+.wrap {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 56px 24px 80px;
+}
+
+.eyebrow {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 22px;
+  height: 1px;
+  background: var(--gold);
+  display: inline-block;
+}
+
+h1.title {
+  font-family: 'Lora', serif;
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 1.15;
+  color: var(--indigo-deep);
+  margin: 0 0 14px;
+  letter-spacing: -0.01em;
+}
+
+p.lede {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  max-width: 58ch;
+  margin: 0 0 40px;
+}
+
+/* --- Pillars signature element (Health / Education / Income) --- */
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  margin-bottom: 44px;
+}
+
+.pillar {
+  background: var(--paper-raised);
+  padding: 18px 16px;
+}
+
+.pillar-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 10px;
+}
+
+.pillar-bar-track {
+  height: 6px;
+  background: #ece8dc;
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.pillar-bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  background: var(--indigo);
+}
+
+.pillar-value {
+  font-family: 'Lora', serif;
+  font-weight: 600;
+  font-size: 18px;
+  color: var(--indigo-deep);
+}
+
+/* --- Form card --- */
+.card {
+  background: var(--paper-raised);
+  border: 1px solid var(--line);
+  padding: 36px;
+}
+
+.field-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px 24px;
+  margin-bottom: 28px;
+}
+
+.field { display: flex; flex-direction: column; }
+
+.field label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 8px;
+}
+
+.field .hint {
+  font-size: 12px;
+  color: #8a8471;
+  margin-top: 6px;
+  font-family: 'Inter', sans-serif;
+}
+
+.field input {
+  font-family: 'Lora', serif;
+  font-size: 17px;
+  padding: 11px 12px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.field input:focus {
+  border-color: var(--indigo);
+  background: #fff;
+}
+
+.presets {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+.preset-btn {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11.5px;
+  letter-spacing: 0.03em;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink-soft);
+  padding: 8px 14px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.preset-btn:hover {
+  border-color: var(--indigo);
+  color: var(--indigo-deep);
+}
+
+.submit-btn {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: var(--indigo-deep);
+  color: #f6f4ee;
+  border: none;
+  padding: 15px 28px;
+  cursor: pointer;
+  width: 100%;
+  transition: background 0.15s ease;
+}
+
+.submit-btn:hover { background: var(--indigo); }
+
+.error-banner {
+  border-left: 3px solid var(--low);
+  background: #fbeae6;
+  color: #7a2c1c;
+  padding: 12px 16px;
+  font-size: 14px;
+  margin-bottom: 24px;
+}
+
+/* --- Result page --- */
+.result-card {
+  background: var(--paper-raised);
+  border: 1px solid var(--line);
+  padding: 44px;
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.result-tier-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 14px;
+}
+
+.result-tier {
+  font-family: 'Lora', serif;
+  font-weight: 700;
+  font-size: 46px;
+  margin: 0 0 18px;
+  line-height: 1.1;
+}
+
+.result-message {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  max-width: 46ch;
+  margin: 0 auto 20px;
+}
+
+.confidence {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  color: var(--ink-soft);
+  letter-spacing: 0.04em;
+}
+
+.confidence strong { color: var(--indigo-deep); }
+
+.inputs-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 32px;
+}
+
+.inputs-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+
+.inputs-table td:first-child {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.inputs-table td:last-child {
+  text-align: right;
+  font-family: 'Lora', serif;
+  font-weight: 600;
+  color: var(--indigo-deep);
+}
+
+.back-link {
+  display: inline-block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--indigo);
+  text-decoration: none;
+  border-bottom: 1px solid var(--gold);
+  padding-bottom: 2px;
+}
+
+.back-link:hover { color: var(--indigo-deep); }
+
+footer.note {
+  margin-top: 56px;
+  font-size: 12px;
+  color: #9a947f;
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+@media (max-width: 600px) {
+  .field-grid { grid-template-columns: 1fr; }
+  .pillars { grid-template-columns: 1fr; }
+  h1.title { font-size: 30px; }
+  .card, .result-card { padding: 26px; }
+}
